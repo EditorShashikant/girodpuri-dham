@@ -2,6 +2,12 @@
 // To correct a translation, change the second or third text on its line. Nothing else needs to change.
 const WORDS = [
   // home, alerts and library
+  ['See yourself', 'खुद को देखें', 'अपन आप ल देखव'],
+  ['Through my eyes', 'अपनी आँखों से', 'अपन आँखी ले'],
+  ['View', 'देखने का तरीका', 'देखे के तरीका'],
+  ['Your figure', 'आपका रूप', 'आपके रूप'],
+  ['Man', 'पुरुष', 'पुरुष'],
+  ['Woman', 'महिला', 'महिला'],
   ['Support the creator', 'निर्माता को सहयोग दें', 'बनइया ल सहयोग देवव'],
   ['Help keep this app running', 'यह ऐप चलाए रखने में मदद करें', 'ये ऐप ल चलाय रखे म मदद करव'],
   ['This app is made with love by one devotee. If it brings you peace, you can help with its running costs.', 'यह ऐप एक श्रद्धालु ने प्रेम से बनाया है। अगर इससे आपको शांति मिलती है, तो आप इसके खर्च में मदद कर सकते हैं।', 'ये ऐप ल एक श्रद्धालु ह मया ले बनाय हे। कहूँ येकर ले आप ल शांति मिलथे, त आप येकर खरचा म मदद कर सकथव।'],

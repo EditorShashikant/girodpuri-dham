@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Girodpuri Dham virtual darshan</title>
+<title>Jai Satnam</title>
 <meta name="claude:search" content="A first-person 3D walk through Girodpuri Dham in Chhattisgarh, the holiest place of the Satnam Panth, lit by the real time of day there. Raise the white palo on the Jaitkham, climb the 435 steps or ride the glass lift inside the 77 metre tower, join the Panthi dance, sit before the Guru Gaddi, visit the kunds and Chhata Pahad, collect twelve stamps in a pilgrim's passport for a certificate, do a two-minute daily darshan that adds a flower to a garland, see the melas on a calendar, and read the history, teachings and pilgrimage places of the Satnami community. Also called virtual darshan or a 3D pilgrimage tour.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap">
@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{o
 #langs{margin:0 0 18px;gap:8px}#langs button{background:rgba(10,40,40,.72);color:var(--ink);font-size:16px;font-weight:500;min-height:44px;padding:8px 16px}#langs button[aria-pressed=true]{background:#f7b733;color:var(--deep)}#pbody p:empty,#pbody b:empty{display:none}
 #hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
 #bar{position:absolute;top:14px;right:14px;left:14px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-#bar button{background:rgba(10,40,40,.72);color:var(--ink);font-size:15px;font-weight:500;min-height:44px;padding:8px 14px}#bar button:hover{background:rgba(10,40,40,.95)}
+#bar button{background:rgba(10,40,40,.72);color:var(--ink);font-size:15px;font-weight:500;min-height:44px;padding:8px 14px}#bar #bView[aria-pressed=true]{background:#f7b733;color:var(--deep)}#bar button:hover{background:rgba(10,40,40,.95)}
 #low{position:absolute;left:0;right:0;bottom:0;padding:70px 16px max(22px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(6,26,28,.72))}
 #say{transition:opacity .5s;margin:0 auto 14px;max-width:40em;text-shadow:0 1px 6px rgba(4,20,22,.95)}
 #say .hi{font-size:clamp(21px,3.4vw,28px);line-height:1.4;display:block}#say span+span{font-size:17px;display:block}
@@ -90,7 +90,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{o
 </main>
 <div id="hud" hidden>
   <div id="bubs"></div><div id="count" hidden></div><div id="toast" role="status"></div>
-  <div id="bar"><button id="bMenu">Menu</button><button id="bPass">Passport</button><button id="bSkip" hidden>Skip</button><button id="bGo">Jaitkham</button><button id="bSit">Sit quietly</button><button id="bMute" aria-pressed="false">Sound on</button></div>
+  <div id="bar"><button id="bMenu">Menu</button><button id="bPass">Passport</button><button id="bSkip" hidden>Skip</button><button id="bGo">Jaitkham</button><button id="bSit">Sit quietly</button><button id="bView" aria-pressed="false">See yourself</button><button id="bMute" aria-pressed="false">Sound on</button></div>
   <div id="low"><div id="say" aria-live="polite"><span class="hi"></span><span></span></div><div id="dots" hidden></div><div id="acts" class="row"></div><div id="daily" hidden></div></div>
   <div id="hush"></div><div id="calm" hidden role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle id="calmR" cx="50" cy="50" r="42"/></svg><b id="calmN"></b></div><div id="calmT" hidden></div>
   <div id="hint" hidden role="status"></div>

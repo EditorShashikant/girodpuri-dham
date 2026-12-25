@@ -111,6 +111,7 @@ class Person {
     if (seen) { if (!this.heed) this.look = 1; this.heed = .9; } else if (this.heed) { this.heed = Math.max(0, this.heed - dt); if (!this.heed && !(this.tempT > 0)) this.look = 0; }
   }
   walkStep(dt, me) {
+    if (this.own) return;   // the visitor moves this one
     let v = 0; if (this.goal || this.path) {
       const g = this.goal || this.path[this.i], dx = g[0] - this.x, dz = g[1] - this.z, D = Math.hypot(dx, dz); const mx = me.x - this.x, mz = me.z - this.z, md = Math.hypot(mx, mz);
       if (this.wait > 0) { this.wait -= dt; if (g[3] !== undefined && this.arrived) this.wantYaw = g[3]; } else if (this.tempT > 0) { /* greeting */ } else if (this.heed) { this.wantYaw = Math.atan2(mx, mz); } else if (this.w.held.some(q => { const hx = q.x - this.x, hz = q.z - this.z; return q !== this && hx * hx + hz * hz < 1 && hx * dx + hz * dz > 0; })) { v = 0; } else if (md < 1.15 && (mx * dx + mz * dz) > 0 && !this.run) { v = 0; } else {
@@ -121,7 +122,7 @@ class Person {
   }
   update(dt, t, me) {
     this.walkStep(dt, me); if (this.tempT > 0) this.tempT -= dt; if (this.wantYaw !== undefined) { const a = Math.atan2(Math.sin(this.wantYaw - this.yaw), Math.cos(this.wantYaw - this.yaw)); this.yaw += a * Math.min(1, dt * 5); }
-    this.y += (groundHeight(this.x, this.z, this.at || 0) - this.y) * Math.min(1, dt * 11);
+    if (!this.own) this.y += (groundHeight(this.x, this.z, this.at || 0) - this.y) * Math.min(1, dt * 11);
     const moving = this.speed > .12, sit = this.base === 'sit' || this.base === 'drum' || this.base === 'cymbal' || this.base === 'medit', pose = this.dance ? 'panthi' : this.tempT > 0 ? this.temp : moving ? (this.run ? 'run' : 'walk') : this.wait > 0 && this.waitPose ? this.waitPose : this.base, k = Math.min(1, dt * 9), T = t + this.id * 1.7, L = this.tL, R = this.tR;
     this.ph += this.speed * dt * Math.PI / (.56 * this.s * (this.run ? 1.5 : 1)); const sw = Math.sin(this.ph), amp = Math.min(1, this.speed);
     L.set(.235, .85, .05); R.set(-.235, .85, .05); let bend = 0, nod = 0, turn = Math.sin(T * .37) * Math.sin(T * .23) * .35;
@@ -188,7 +189,12 @@ export function buildPeople(scene, W, low) {
   w.kids = [add('boy', 21, 70, 0, { run: true, pace: 2.6, path: [[22, 96], [27, 92], [27, 64], [22, 60]] }), add('girl', 22, 74, 0, { run: true, pace: 2.45, path: [[22, 96], [27, 92], [27, 64], [22, 60]], i: 0 })];
   // visitors on the first floor and the top gallery
   add('man', 4.6, 12.4, .35, { at: 10.8, pose: 'lookup' }); add('woman', -9.4, 9.2, -.8, { at: 10.8, pose: 'stand' }); add('girl', -8.6, 9.8, -.8, { at: 10.8, pose: 'lookup' }); add('woman', 8.6, -1.6, 1.8, { at: 65, veil: true }); add('boy', 8.7, -.6, 1.6, { at: 65, pose: 'wave' }); add('man', -8, -3, -1.9, { at: 65, pose: 'namaste', turban: true });
-  for (const k in w.limbs.m) { w.limbs.m[k].count = w.all.length * 2; w.limbs.m[k].instanceColor.needsUpdate = true; } w.blob.count = w.all.length;
+  // the visitor, seen from behind in the second view. Not in w.all: nobody greets or walks around them twice
+  w.selves = { man: new Person(w, { kind: 'man', x: 0, z: 117, yaw: PI, skin: '#a06f4c', hair: '#120c0a', c1: '#f8f5ee', c2: '#14706a', own: 1 }), woman: new Person(w, { kind: 'woman', x: 0, z: 117, yaw: PI, skin: '#b07a54', hair: '#120c0a', c1: '#f6f1e6', c2: '#14706a', own: 1 }) };
+  const gone = new THREE.Matrix4().makeScale(0, 0, 0), hide = p => { p.root.visible = false; for (const k in w.limbs.m) for (const i of [0, 1]) w.limbs.m[k].setMatrixAt(p.id * 2 + i, gone); w.blob.setMatrixAt(p.id, gone); p.shown = 0; }; for (const k in w.selves) hide(w.selves[k]);
+  w.self = (kind, dt, t, s) => { for (const k in w.selves) if (k !== kind && w.selves[k].shown) hide(w.selves[k]); const p = w.selves[kind]; if (!p) return; if (!p.shown) { p.yaw = s.yaw; p.root.visible = true; p.shown = 1; }
+    p.x = s.x; p.z = s.z; p.y = s.y; p.lift = s.lift; p.speed += (s.speed - p.speed) * Math.min(1, dt * 9); p.run = s.speed > 5; p.base = s.sit ? 'medit' : 'stand'; p.wantYaw = s.yaw; p.dance = s.dance; p.beat = w.beat; if (s.dance) p.yaw = s.yaw; p.update(dt, t, s); };
+  const count = w.all.length + 2; for (const k in w.limbs.m) { w.limbs.m[k].count = count * 2; w.limbs.m[k].instanceColor.needsUpdate = true; } w.blob.count = count;
   w.ring = 0; w.beat = 0; w.tempo = 1; w.slot = 0;
   w.eyeY = 0; w.update = (dt, t, me) => { w.eyeY = me.y;
     w.beat += dt * 1.9 * w.tempo; w.ring += dt * .22 * w.tempo; const n = w.dancers.length + w.slot; w.dancers.forEach((p, i) => { p.a = w.ring + (i + w.slot) / n * PI * 2; p.x = J.x + Math.sin(p.a) * 4.7; p.z = J.z + Math.cos(p.a) * 4.7; p.wantYaw = undefined; p.yaw = p.a + PI / 2 + .5; p.dance = 1.05 * w.tempo; p.beat = w.beat; p.lift = Math.abs(Math.sin(w.beat * PI)) * .06 * w.tempo; });

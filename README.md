@@ -1,9 +1,9 @@
-# Girodpuri Dham virtual darshan: app and website
+# Jai Satnam: app and website
 
 One set of files makes both the Android app and a website that installs on any phone.
 Both work without internet after the first opening.
 
-This is a devotee's virtual darshan, not an official app of the dham.
+A 3D virtual darshan of Girodpuri Dham. This is a devotee's virtual darshan, not an official app of the dham.
 
 ## First time
 

@@ -1,6 +1,6 @@
 {
-  "name": "Girodpuri Dham Virtual Darshan",
-  "short_name": "Girodpuri Dham",
+  "name": "Jai Satnam",
+  "short_name": "Jai Satnam",
   "description": "Walk through Girodpuri Dham in 3D: the great Jaitkham, the Guru Gaddi, the Panthi dance and a two-minute daily darshan.",
   "lang": "hi", "id": "./", "start_url": "./", "scope": "./",
   "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "any",
