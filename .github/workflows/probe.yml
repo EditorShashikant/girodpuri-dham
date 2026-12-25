@@ -4,7 +4,8 @@ permissions: { contents: read }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 probe.py
+      - run: mkdir -p www && node news.mjs
+        env: { SHOW: '1', DHAM_SITE: 'https://editorshashikant.github.io/girodpuri-dham/' }
