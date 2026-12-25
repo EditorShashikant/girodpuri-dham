@@ -25,15 +25,15 @@ jobs:
       - run: npm run android
       - run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
         working-directory: android
-      - run: mv android/app/build/outputs/apk/debug/app-debug.apk jai-satnam.apk
+      - run: mv android/app/build/outputs/apk/debug/app-debug.apk satnam-dham.apk
       - name: Put the app on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view test-app >/dev/null 2>&1 || gh release create test-app --title "Jai Satnam app (test)" --notes ""
-          gh release edit test-app --title "Jai Satnam app (test)" --notes "Open this page on an Android phone and tap jai-satnam.apk. This is a test version for family and friends."
-          gh release upload test-app jai-satnam.apk --clobber
-          gh release delete-asset test-app girodpuri-dham.apk --yes || true
+          gh release view test-app >/dev/null 2>&1 || gh release create test-app --title "Satnam Dham app (test)" --notes ""
+          gh release edit test-app --title "Satnam Dham app (test)" --notes "Open this page on an Android phone and tap satnam-dham.apk. This is a test version for family and friends."
+          gh release upload test-app satnam-dham.apk --clobber
+          gh release delete-asset test-app jai-satnam.apk --yes || true
 
   website:
     name: Website

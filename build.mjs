@@ -16,7 +16,7 @@ let html = await readFile('site/index.html', 'utf8');
 const swap = (a, b) => { const n = html.replace(a, () => b); if (n === html) throw new Error('index.html changed, cannot find ' + a); html = n; };
 swap(/<meta name="claude:search" content="([^"]*)">/, '<meta name="description" content="Walk through Girodpuri Dham in 3D: the great Jaitkham, the Guru Gaddi, the Panthi dance and a two-minute daily darshan.">');
 swap('width=device-width,initial-scale=1', 'width=device-width,initial-scale=1,viewport-fit=cover');
-swap(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis[^>]*>/, '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="theme-color" content="#12302d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jai Satnam">');
+swap(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis[^>]*>/, '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="theme-color" content="#12302d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Satnam Dham">');
 swap(/<script type="importmap">[\s\S]*?<\/script>/, '');
 swap('</head>', '<link rel="stylesheet" href="app.css"></head>');
 swap(/<script type="module" src="[^"]*main\.js"><\/script>/, '<script type="module" src="app.js"></script><script type="module" src="main.js"></script>');

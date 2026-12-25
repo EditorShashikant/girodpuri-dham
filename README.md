@@ -1,4 +1,4 @@
-# Jai Satnam: app and website
+# Satnam Dham: app and website
 
 One set of files makes both the Android app and a website that installs on any phone.
 Both work without internet after the first opening.
