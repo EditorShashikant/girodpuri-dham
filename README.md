@@ -28,6 +28,10 @@ Every later change to `main` builds both again.
 | `build.mjs` | Puts everything into `www/` |
 | `android.mjs` | Makes the Android project |
 
+## News
+
+`news.mjs` runs every morning on GitHub and collects headlines about the Satnami community. To hide one, write a few of its words in `news-hide.txt`. GitHub pauses this daily run if nothing in the repository changes for 60 days; press "Enable workflow" in the Actions tab to start it again.
+
 ## Good to know
 
 - The test app is signed with `app/test.keystore`, which is public on purpose. Never use it for the Play Store. The Play Store version needs its own private key, kept outside this repository.

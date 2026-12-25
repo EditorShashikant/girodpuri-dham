@@ -2,6 +2,8 @@ name: Build the dham
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '30 0 * * *'   # 6 in the morning in India: fresh news headlines
   workflow_dispatch:
 concurrency:
   group: dham
@@ -12,6 +14,7 @@ env:
 jobs:
   android:
     name: Android app
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -50,6 +53,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
+      - run: node news.mjs
       - uses: actions/upload-pages-artifact@v3
         with: { path: www }
       - uses: actions/deploy-pages@v4
