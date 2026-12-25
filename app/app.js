@@ -1,5 +1,5 @@
 // What an app needs and a web page does not: saving pictures, the back button, working offline.
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { Share } from '@capacitor/share';
 import { Filesystem, Directory } from '@capacitor/filesystem';
@@ -30,5 +30,7 @@ if (native) {
 }
 window.claude = { use: async () => ({ save }) };
 
+// some phones bring their own bars back after a dialog or a switch between apps: hide them again
+const full = () => SystemBars.hide().catch(() => {}); if (native) { full(); App.addListener('resume', full); addEventListener('focus', full); }
 if (native) App.addListener('backButton', () => { if (!window.DHAM_BACK?.()) App.minimizeApp(); });
 else if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
