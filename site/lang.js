@@ -2,6 +2,26 @@
 // To correct a translation, change the second or third text on its line. Nothing else needs to change.
 const WORDS = [
   // home, alerts and library
+  ['Support', 'सहयोग', 'सहयोग'],
+  ['Support Satnam Dham', 'सतनाम धाम को सहयोग दें', 'सतनाम धाम ल सहयोग देवव'],
+  ['You are a supporter of Satnam Dham', 'आप सतनाम धाम के सहयोगी हैं', 'आप सतनाम धाम के सहयोगी हव'],
+  ['Thank you. Your help keeps the dham open.', 'धन्यवाद। आपके सहयोग से यह धाम चलता है।', 'धन्यवाद। आपके सहयोग ले ये धाम चलथे।'],
+  ['Any amount helps to keep the dham free for everyone.', 'कोई भी राशि इस धाम को सबके लिए मुफ़्त रखने में मदद करती है।', 'कतको राशि ये धाम ल सबो बर फोकट रखे म मदद करथे।'],
+  ['Support again', 'फिर सहयोग दें', 'फेर सहयोग देवव'],
+  ['Amount', 'राशि', 'राशि'],
+  ['Other', 'अन्य', 'अउ'],
+  ['Send any amount', 'अपनी इच्छा की राशि भेजें', 'अपन मन के राशि भेजव'],
+  ['Or scan with another phone', 'या दूसरे फ़ोन से स्कैन करें', 'या दूसर फोन ले स्कैन करव'],
+  ['Scan with any UPI app', 'किसी भी UPI ऐप से स्कैन करें', 'कोनो भी UPI ऐप ले स्कैन करव'],
+  ['I have sent my support', 'मैंने सहयोग भेज दिया है', 'मैं सहयोग भेज देंव'],
+  ['Give any amount you wish. Check the name before you pay.', 'राशि आपकी इच्छा की। भेजने से पहले नाम जाँच लें।', 'जतका मन होय ओतका देवव। भेजे के पहिली नाम जाँच लेवव।'],
+  ['Did your support go through?', 'क्या आपका सहयोग पहुँच गया?', 'का आपके सहयोग पहुँच गिस?'],
+  ['Your UPI app shows whether the payment is complete.', 'भुगतान पूरा हुआ या नहीं, यह आपका UPI ऐप दिखाता है।', 'भुगतान पूरा होइस कि नइ, ये आपके UPI ऐप देखाथे।'],
+  ['Yes, I have sent it', 'हाँ, भेज दिया है', 'हव, भेज देंव'],
+  ['No, go back', 'नहीं, वापस जाएँ', 'नइ, वापस जावव'],
+  ['Thank you from the heart.', 'हृदय से धन्यवाद।', 'हिरदे ले धन्यवाद।'],
+  ['Your support keeps Satnam Dham free and open for everyone.', 'आपके सहयोग से सतनाम धाम सबके लिए मुफ़्त और खुला रहता है।', 'आपके सहयोग ले सतनाम धाम सबो बर फोकट अउ खुल्ला रहिथे।'],
+  ['Continue', 'आगे बढ़ें', 'आघू बढ़व'],
   ['Enter the dham', 'धाम में जाएँ', 'धाम म जावव'],
   ['See yourself', 'खुद को देखें', 'अपन आप ल देखव'],
   ['Through my eyes', 'अपनी आँखों से', 'अपन आँखी ले'],
@@ -155,6 +175,7 @@ const WORDS = [
 ];
 // sentences with a number or a name inside
 const FORMS = [
+  [/^Send ₹(\d+)$/, '₹$1 भेजें', '₹$1 भेजव'],
   [/^Passport (\S+)$/, 'पासपोर्ट $1', 'पासपोर्ट $1'], [/^(\d+) of (\d+) stories heard$/, '$2 में से $1 कथाएँ सुनीं', '$2 म ले $1 कथा सुनेव'], [/^Your pilgrim’s passport: (\d+) of (\d+) stamps$/, 'यात्री पासपोर्ट: $2 में से $1 मुहरें', 'यात्री पासपोर्ट: $2 म ले $1 मुहर'], [/^(\d+) of (\d+) in your passport$/, 'पासपोर्ट में $2 में से $1', 'पासपोर्ट म $2 म ले $1'], [/^(\d+) of (\d+) stamps\. Visit every place to fill it\.$/, '$2 में से $1 मुहरें। इसे पूरा करने के लिए हर जगह जाएँ।', '$2 म ले $1 मुहर। एला भरे बर सबो जगा जावव।'],
   [/^(\d+) of (\d+) flowers in this garland$/, 'इस माला में $2 में से $1 फूल', 'ये माला म $2 म ले $1 फूल'], [/^Your garland of (\d+) flowers is complete!$/, '$1 फूलों की आपकी माला पूरी हुई!', '$1 फूल के आपके माला पूरा होगे!'], [/^(\d+) flowers in your garland$/, 'आपकी माला में $1 फूल', 'आपके माला म $1 फूल'], [/^In (\d+) days$/, '$1 दिन बाद', '$1 दिन बाद'], [/^(\d+) to (\d+ \w+ \d+)$/, m => m[1] + ' से ' + tr(m[2]), m => m[1] + ' ले ' + tr(m[2])],
   [/^(\d+) minutes of silence so far$/, 'अब तक $1 मिनट का मौन', 'अब तक $1 मिनट के मौन'], [/^(\d+) of (\d+) right$/, '$2 में से $1 सही', '$2 म ले $1 सही'], [/^Question (\d+) of (\d+)$/, 'प्रश्न $1 / $2', 'सवाल $1 / $2'], [/^The jyoti for (.+) is burning\.$/, '$1 के नाम की जोत जल रही है।', '$1 के नाँव के जोत बरत हे।'], [/^(\d+) metres$/, '$1 मीटर', '$1 मीटर'], [/^Jaitkham, Girodpuri: (\S+) metres$/, 'जैतखाम, गिरौदपुरी: $1 मीटर', 'जैतखाम, गिरौदपुरी: $1 मीटर'], [/^Qutub Minar, Delhi: (\S+) metres$/, 'क़ुतुब मीनार, दिल्ली: $1 मीटर', 'कुतुब मीनार, दिल्ली: $1 मीटर'], [/^Go to (.+)$/, m => tr(m[1]) + ' पर जाएँ', m => tr(m[1]) + ' जावव'], [/^Mela: (.+)$/, m => 'मेला: ' + tr(m[1]), m => 'मेला: ' + tr(m[1])], [/^Certificate for (.+)$/, '$1 का प्रमाण पत्र', '$1 के प्रमान पत्र'], [/^Visited all twelve places on (.+)$/, '$1 को सभी बारह स्थानों की यात्रा की', '$1 के जम्मो बारा जगा के यात्रा करिन'],

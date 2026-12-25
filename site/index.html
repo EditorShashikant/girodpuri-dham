@@ -72,6 +72,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{o
 #toast{position:absolute;left:50%;top:22%;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);padding:12px 22px 12px 14px;border-radius:14px;background:#faf6ea;color:var(--deep);opacity:0;transform:translate(-50%,-14px);transition:opacity .35s,transform .35s;visibility:hidden}#toast.show{opacity:1;transform:translate(-50%,0);visibility:visible}#toast.show .st{animation:press .45s cubic-bezier(.2,1.6,.4,1)}#toast b,#toast span{display:block}@keyframes press{from{transform:scale(2.2) rotate(18deg);opacity:0}}
 #next{display:inline;background:none;color:var(--ink);font-weight:500;font-size:16px;min-height:44px;margin-top:10px;padding:8px 12px}#next:hover{background:none;text-decoration:underline;text-underline-offset:4px}#next b{color:#f7b733;font-weight:600}
 #bLang{position:fixed;top:calc(14px + var(--top,0px));right:calc(14px + var(--right,0px));background:rgba(10,40,40,.72);color:var(--ink);font-size:16px;font-weight:500;min-height:44px;padding:8px 16px}#bLang:hover{background:rgba(10,40,40,.95)}
+#bGive{position:fixed;top:calc(14px + var(--top,0px));left:calc(14px + var(--left,0px));display:flex;align-items:center;gap:8px;background:#f7b733;color:var(--deep);font-size:16px;font-weight:600;min-height:44px;padding:8px 16px 8px 12px}#bGive:hover{background:#ffc750}#bGive svg,.give svg{width:22px;height:22px;fill:currentColor;flex:none}
+.give{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:#fbe3ae;border-radius:12px;padding:16px}.give svg{width:34px;height:34px;grid-row:span 2;color:#a5521a}.give b{font-size:18px;line-height:1.3}.give span{font-size:16px}#panel .give button{grid-column:1/-1;margin-top:8px;background:var(--main);color:#fff}
+.amt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#panel .amt button{padding:8px 4px;font-size:19px;min-height:54px}#panel .amt button[aria-pressed=true]{background:var(--deep);color:#fff}
+#thanks{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:calc(24px + var(--top,0px)) 26px calc(24px + var(--bottom,0px));overflow:hidden;background:radial-gradient(circle at 50% 38%,#1d837a,#0d3230 72%)}#thanks>:not(i){position:relative;z-index:1}#thanks h2{margin:0;font-size:clamp(34px,9vw,52px);line-height:1.2;font-weight:400}#thanks p{margin:0;font-size:19px;max-width:24em}#thanks .lamp{width:min(46vw,190px);height:auto}#thanks .fl{transform-origin:60px 74px;animation:fl 1.7s ease-in-out infinite alternate}@keyframes fl{to{transform:scale(.94,1.08) rotate(1.5deg)}}
+#thanks i{position:absolute;top:-30px;width:16px;height:22px;border-radius:60% 40% 60% 40%;background:#fffdf6;animation:pet linear infinite}@keyframes pet{to{transform:translate(var(--dx),112vh) rotate(540deg)}}@media(prefers-reduced-motion:reduce){#thanks i{display:none}#thanks .fl{animation:none}}
 #bar #bHome{padding:8px 11px;margin-right:auto}#bHome svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(10,44,42,.96);padding-bottom:var(--bottom,env(safe-area-inset-bottom,0px))}#tabs button{background:none;color:#cfe0da;border-radius:0;min-height:62px;padding:7px 2px;font-size:14px;font-weight:500;line-height:1.2;display:grid;justify-items:center;align-content:center;gap:3px}#tabs button:hover{color:#fff}#tabs button[aria-current=page]{color:#f7b733;font-weight:600}#tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#tabs button:focus-visible{outline-offset:-4px}
 .home #intro{padding-bottom:calc(86px + var(--bottom,0px));max-height:100%;overflow-y:auto}.home #panel{bottom:calc(76px + var(--bottom,0px))}
@@ -86,7 +91,7 @@ body:not(.home) #pbody{padding-bottom:calc(24px + var(--bottom,0px))}
 <main id="intro">
   <h1 class="hi">जय सतनाम</h1>
   <p id="hello">Welcome to Girodpuri Dham. Do today’s darshan in two minutes, raise the palo, or walk around the dham.</p>
-  <button id="bLang"></button>
+  <button id="bLang"></button><button id="bGive" hidden></button>
   <div id="langs" hidden class="row" role="group" aria-label="भाषा, Language"></div>
   <div class="row"><button id="goDaily" class="main" disabled>Today’s darshan</button><button id="goPalo" hidden disabled>Raise the palo</button><button id="goRoam" disabled>Enter the dham</button></div>
   <button id="next" hidden></button>
@@ -102,6 +107,7 @@ body:not(.home) #pbody{padding-bottom:calc(24px + var(--bottom,0px))}
   <div id="move" hidden><button id="bFast" aria-pressed="false">Walk fast</button><button id="bJump">Jump</button></div>
   <div id="stick" hidden aria-hidden="true"><i></i></div>
 </div>
+<div id="thanks" hidden role="dialog" aria-modal="true" aria-labelledby="thT"></div>
 <nav id="tabs" hidden></nav>
 <section id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle"><header><h2 id="ptitle"></h2><button id="pclose">Close</button></header><div id="pbody"></div></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
