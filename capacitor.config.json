@@ -4,5 +4,7 @@
   "webDir": "www",
   "backgroundColor": "#24404a",
   "loggingBehavior": "none",
-  "plugins": { "SystemBars": { "hidden": true, "style": "DARK", "initialViewportFitValueHint": "cover" } }
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_note", "iconColor": "#14706A" },
+    "SystemBars": { "hidden": true, "style": "DARK", "initialViewportFitValueHint": "cover" } }
 }

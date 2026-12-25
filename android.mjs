@@ -14,6 +14,7 @@ for (const n of ['ic_launcher', 'ic_launcher_round']) await cp('app/icons/icon-1
 await cp('app/icons/foreground-432.png', res + 'mipmap-xxxhdpi/ic_launcher_foreground.png');
 await writeFile(res + 'values/ic_launcher_background.xml', '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#14706A</color>\n</resources>\n');
 await writeFile(res + 'drawable/splash.xml', '<?xml version="1.0" encoding="utf-8"?>\n<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\n    <item android:drawable="@color/ic_launcher_background" />\n    <item><bitmap android:gravity="center" android:src="@mipmap/ic_launcher_foreground" /></item>\n</layer-list>\n');
+await writeFile(res + 'drawable/ic_note.xml', '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">\n    <path android:fillColor="#FFFFFF" android:pathData="M11,2h2v1h7v7h-7v7h-2zM7,17h10v2H7zM5,19h14v3H5z" />\n</vector>\n');
 await edit(res + 'values/styles.xml', ['<item name="android:background">@drawable/splash</item>', '<item name="android:background">@drawable/splash</item>\n        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>\n        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>']);
 
 // version, and a fixed test signature so that a new test version installs over the old one
@@ -22,5 +23,6 @@ await cp('app/test.keystore', app + 'test.keystore');
 await edit(app + 'build.gradle', ['versionCode 1', `versionCode ${build}`], ['versionName "1.0"', `versionName "${version}"`],
   ['    buildTypes {', `    signingConfigs {\n        debug {\n            storeFile file('test.keystore')\n            storePassword 'dhamtest'\n            keyAlias 'dhamtest'\n            keyPassword 'dhamtest'\n        }\n    }\n    buildTypes {\n        debug {\n            applicationIdSuffix ".test"\n            versionNameSuffix "-test${build}"\n        }`]);
 // there is 3D on every screen: phones without it should not be offered the app
-await edit(app + 'src/main/AndroidManifest.xml', ['<!-- Permissions -->', '<uses-feature android:glEsVersion="0x00030000" android:required="true" />\n\n    <!-- Permissions -->']);
+await edit(app + 'src/main/AndroidManifest.xml', ['<manifest xmlns:android="http://schemas.android.com/apk/res/android">', '<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">'],
+  ['<!-- Permissions -->', '<!-- reminders need not be to the second -->\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />\n    <uses-feature android:glEsVersion="0x00030000" android:required="true" />\n\n    <!-- Permissions -->']);
 console.log(`android ready: version ${version}, build ${build}`);

@@ -88,6 +88,36 @@ export const MELAS = [
   ['कुआं बोड़सरा मेला', 'Mela at Kuan Bodsara', '2028-03-31', '2028-04-02']
 ];
 
+// Books on Satnam: title, writer, publisher and year, what it is, web page (or ''). Add new books as new lines.
+export const BOOKS = [
+  ['Life and history', [
+    ['गुरु घासीदास: संघर्ष, समन्वय और सिद्धांत', 'हीरालाल शुक्ल', 'मध्यप्रदेश हिन्दी ग्रंथ अकादमी, भोपाल, 1995', 'His life and thought. Some writers disagree with parts of it.', 'https://www.exoticindiaart.com/book/details/guru-ghasidas-struggle-co-ordination-and-principle-uao151/'],
+    ['गुरु घासीदास', 'डॉ. बलदेव, जयप्रकाश मानस, रामशरण टंडन', 'राधाकृष्ण प्रकाशन, 2015', 'An introduction to his life and philosophy.', 'https://rajkamalprakashan.com/guru-ghasidas.html'],
+    ['गुरु घासीदास और उनका सतनाम पंथ', 'अनिल भतपहरी', '2021', 'A research work on the Guru and the panth.', ''],
+    ['राजा गुरु बालकदास', 'नम्मूराम मनहर', '', 'On the Guru’s son, who organised the panth.', '']
+  ]],
+  ['Granth and poetry', [
+    ['गुरु घासीदास नामायण', 'मनोहरदास नृसिंह', '1968', 'The Guru’s life told in verse.', ''],
+    ['गुरु घासीदास सत्यायण', 'पं. सखाराम बघेल', '1975', 'The Guru’s life told in verse.', ''],
+    ['सतनाम पोथी (समायण)', 'पं. सुकुलदास घृतलहरे', '1989', 'A long poem of the Satnam Panth.', ''],
+    ['सतनाम धर्म ग्रंथ सतसागर', 'नम्मूराम मनहर', '2004', 'A granth of the Satnam faith.', ''],
+    ['सत्यवंश सतनाम धर्म ग्रंथ', 'राजमहंत नंकेसरलाल टंडन', '2004', 'A granth of the Satnam faith.', ''],
+    ['सतनाम साहेब सद्गुरु घासीदास जी का मूल ग्रंथ', 'भाऊराम घृतलहरे', 'गुरु घासीदास साहित्य एवं संस्कृति अकादमी, 2005', 'A granth of the Satnam faith.', '']
+  ]],
+  ['Research in English', [
+    ['Untouchable Pasts: Religion, Identity, and Power among a Central Indian Community, 1780–1950', 'Saurabh Dube', 'State University of New York Press, 1998', 'The best known academic history of the Satnamis of Chhattisgarh.', 'https://sunypress.edu/Books/U/Untouchable-Pasts2'],
+    ['Caste and Sect in Village Life: Satnamis of Chhattisgarh', 'Saurabh Dube', 'Indian Institute of Advanced Study, Shimla, 1993', 'A shorter study of village life.', ''],
+    ['Rapt in the Name', 'Ramdas Lamb', 'State University of New York Press', 'On the Ramnamis, a neighbouring community of Chhattisgarh.', ''],
+    ['Singing of Satnam', 'Chad M. Bauman', 'Journal of Hindu-Christian Studies, 2006', 'A paper on Satnam songs. Free to read.', 'https://digitalcommons.butler.edu/cgi/viewcontent.cgi?article=1364&context=jhcs']
+  ]],
+  ['Free to read online', [
+    ['गिरौदपुरी मेला', 'Sahapedia', '', 'About the Girodpuri mela.', 'https://www.sahapedia.org/girodpuri-mela'],
+    ['पंथी नृत्य', 'Sahapedia', '', 'About the Panthi dance.', 'https://sahapedia.org/panthi-nritya-dance-of-devotion-of-the-satnamis'],
+    ['सत-संधान', 'डॉ. अनिल भतपहरी', '', 'Writings on Satnam culture, with a long list of its books.', 'http://anilbhatpahari.blogspot.com/2019/04/blog-post_14.html'],
+    ['कबीर और रैदास की परंपरा के विचारक गुरू घासी दास', 'Forward Press', '2018', 'An essay on the Guru’s thought.', 'https://www.forwardpress.in/2018/12/literature-guru-gasi-das-kabir-raidas-satnam/']
+  ]]
+];
+
 // one of these is shown after a minute of silence, a new one each time. They are our own words, not quotes from the Guru
 export const BLESSINGS = [
   'Your mind has rested for one minute. Carry this calm to the next person you meet.',
