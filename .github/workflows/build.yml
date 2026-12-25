@@ -1,0 +1,54 @@
+name: Build the dham
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: dham
+  cancel-in-progress: true
+env:
+  DHAM_SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+jobs:
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run android
+      - run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+        working-directory: android
+      - run: mv android/app/build/outputs/apk/debug/app-debug.apk girodpuri-dham.apk
+      - name: Put the app on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view test-app >/dev/null 2>&1 || gh release create test-app --title "Girodpuri Dham app (test)" --notes "Open this page on an Android phone and tap girodpuri-dham.apk. This is a test version for family and friends."
+          gh release upload test-app girodpuri-dham.apk --clobber
+
+  website:
+    name: Website
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: www }
+      - uses: actions/deploy-pages@v4
+        id: pages

@@ -1,0 +1,8 @@
+{
+  "appId": "app.girodpuridham.darshan",
+  "appName": "Girodpuri Dham",
+  "webDir": "www",
+  "backgroundColor": "#24404a",
+  "loggingBehavior": "none",
+  "plugins": { "SystemBars": { "hidden": true, "style": "DARK", "initialViewportFitValueHint": "cover" } }
+}
