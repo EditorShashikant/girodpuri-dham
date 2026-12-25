@@ -2,6 +2,16 @@
 // To correct a translation, change the second or third text on its line. Nothing else needs to change.
 const WORDS = [
   // home, alerts and library
+  ['Support the creator', 'निर्माता को सहयोग दें', 'बनइया ल सहयोग देवव'],
+  ['Help keep this app running', 'यह ऐप चलाए रखने में मदद करें', 'ये ऐप ल चलाय रखे म मदद करव'],
+  ['This app is made with love by one devotee. If it brings you peace, you can help with its running costs.', 'यह ऐप एक श्रद्धालु ने प्रेम से बनाया है। अगर इससे आपको शांति मिलती है, तो आप इसके खर्च में मदद कर सकते हैं।', 'ये ऐप ल एक श्रद्धालु ह मया ले बनाय हे। कहूँ येकर ले आप ल शांति मिलथे, त आप येकर खरचा म मदद कर सकथव।'],
+  ['UPI QR code', 'UPI QR कोड', 'UPI QR कोड'],
+  ['Pay with a UPI app', 'UPI ऐप से भेजें', 'UPI ऐप ले भेजव'],
+  ['Copy the UPI ID', 'UPI ID कॉपी करें', 'UPI ID कॉपी करव'],
+  ['Press and hold the UPI ID to copy it.', 'कॉपी करने के लिए UPI ID को दबाकर रखें।', 'कॉपी करे बर UPI ID ल दबाके रखव।'],
+  ['Scan with any UPI app, or copy the UPI ID. Give any amount you wish. Check the name before you pay.', 'किसी भी UPI ऐप से स्कैन करें, या UPI ID कॉपी करें। राशि आपकी इच्छा की। भेजने से पहले नाम जाँच लें।', 'कोनो भी UPI ऐप ले स्कैन करव, या UPI ID कॉपी करव। जतका मन होय ओतका देवव। भेजे के पहिली नाम जाँच लेवव।'],
+  ['The money goes to the maker of this app. It is not an offering to the dham, a trust or a mela committee.', 'यह राशि इस ऐप के निर्माता को जाती है। यह धाम, किसी ट्रस्ट या मेला समिति का चढ़ावा नहीं है।', 'ये पइसा ये ऐप के बनइया ल जाथे। ये धाम, कोनो ट्रस्ट या मेला समिति के चढ़ावा नो हे।'],
+  ['Darshan, jyoti and palo are free for everyone, always.', 'दर्शन, जोत और पालो सबके लिए हमेशा मुफ़्त हैं।', 'दर्शन, जोत अउ पालो सबो बर हमेसा फोकट हे।'],
   ['Home', 'घर', 'घर'],
   ['Dham', 'धाम', 'धाम'],
   ['Calendar', 'कैलेंडर', 'कैलेंडर'],
