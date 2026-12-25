@@ -2,6 +2,7 @@
 // To correct a translation, change the second or third text on its line. Nothing else needs to change.
 const WORDS = [
   // home, alerts and library
+  ['Enter the dham', 'धाम में जाएँ', 'धाम म जावव'],
   ['See yourself', 'खुद को देखें', 'अपन आप ल देखव'],
   ['Through my eyes', 'अपनी आँखों से', 'अपन आँखी ले'],
   ['View', 'देखने का तरीका', 'देखे के तरीका'],
