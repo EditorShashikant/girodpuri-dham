@@ -27,6 +27,11 @@ export class Sound {
     this.vg = this.c.createGain(); this.vg.gain.value = 1.15; this.vg.connect(this.out); const r = this.c.createGain(); r.gain.value = .12; this.vg.connect(r).connect(this.rev);
     const one = async n => { try { const q = await fetch(`voices/${n}.mp3`); if (q.ok) this.V[n] = { buf: await this.c.decodeAudioData(await q.arrayBuffer()), cues: j.voices[n].cues, g: j.voices[n].g || 1 }; } catch { /* that speaker stays silent */ } }; const all = Object.keys(j.voices), first = all.filter(n => !n.startsWith('story')); await Promise.all(first.map(one)); for (const n of all) if (!this.V[n]) await one(n);
   }
+  // the voice of one day's reading: only that small file is fetched, and only when it is needed
+  async day(id) {
+    for (let i = 0; i < 30 && this.c && !this.vg; i++) await new Promise(f => setTimeout(f, 100)); if (!this.vg || this.V[id]) return;
+    try { const q = await fetch(`voices/day/${id}.mp3`); if (!q.ok) return; const buf = await this.c.decodeAudioData(await q.arrayBuffer()); this.V[id] = { buf, cues: { [id]: [0, buf.duration] }, g: 1 }; } catch { /* read it silently */ }
+  }
   // say one line; who is a list of speakers to choose from. Returns its length in seconds, or 0
   line(cue, who, v = 1, at = 0, main = false) {
     const c = this.c, ok = who.filter(n => this.V?.[n]?.cues[cue]); if (!c || !ok.length) return 0; const x = this.V[ok[Math.random() * ok.length | 0]]; v *= x.g; const [a, b] = x.cues[cue], t = c.currentTime + at, s = c.createBufferSource(), g = c.createGain(); if (main) this.hushVoice(); s.buffer = x.buf; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .03); g.gain.setValueAtTime(v, t + b - a - .05); g.gain.linearRampToValueAtTime(0, t + b - a); s.connect(g).connect(this.vg); s.start(t, a, b - a + .02); if (main) { this.now = { s, g }; this.duckTill = t + b - a; } return b - a;

@@ -262,14 +262,14 @@ function drawDaily() {
 }
 async function daily() {
   leaveHome(); stand(); leaveRing(); const my = busy = Date.now(); $('hud').className = 'puja'; mode = 'daily'; bar(false); $('bHome').hidden = false; menu([], ''); dots(0); $('veil').style.opacity = 1; await wait(.6); ride = null; W.liftOpen = 0; arrive(...PL.gaddi); me.pitch -= cam.aspect < .8 ? .17 : .06; await wait(.15); $('veil').style.opacity = 0; if (my === busy) busy = 0;
-  if (part().jyoti || dayDone()) W.flames.size(W.daily, .28); $('daily').hidden = false; drawDaily(); say('आज का दर्शन', dayDone() ? 'Today’s flower is already in your garland. You can do any step again.' : 'Four small steps before the Guru Gaddi. Do them in any order.'); $('daily').querySelector('button').focus({ preventScroll: true });
+  if (part().jyoti || dayDone()) W.flames.size(W.daily, .28); $('daily').hidden = false; { const r = reading(); if (r.who !== 'teach') snd.day(r.who); } drawDaily(); say('आज का दर्शन', dayDone() ? 'Today’s flower is already in your garland. You can do any step again.' : 'Four small steps before the Guru Gaddi. Do them in any order.'); $('daily').querySelector('button').focus({ preventScroll: true });
 }
 function dailyQuit() { if (mode !== 'daily') return; $('daily').hidden = true; sitting = false; calmEnd(); snd.hushVoice(); me.eyeTo = 1.62; busy = 0; roam(); }
 async function dailyDo(k) {
   if (busy) return; busy = 1; const live = () => mode === 'daily';
   if (k === 'jyoti') { snd.match(); snd.bell(523, .16, 5); W.flames.size(W.daily, .28); tiltTo = V(GADDI.x + 2.3, FL - .35, GADDI.z - 1.5); /* aim below the lamp so it shows above the buttons */ say('जोत', 'Your jyoti for today is burning.'); await wait(2.6); tiltTo = V(GADDI.x, cam.aspect < .8 ? 1.5 : 2, GADDI.z); setTimeout(() => { if (live()) tiltTo = null; }, 1400); }
   else if (k === 'flower') { W.throwFlowers(V(me.x - .5, me.y + 1.3, me.z), V(GADDI.x + 1, 0, GADDI.z), FL + .56, 24); snd.rustle(); snd.bell(392, .12, 4); say('पुष्प अर्पण', 'Your flowers rest at the Guru’s seat.'); await wait(2.4); }
-  else if (k === 'teach') { const r = reading(), len = (say(r.hi, r.text), r.voice ? snd.line(r.voice, ['teach'], 1, .1, true) : 0); if (!len) snd.bell(440, .1, 4); await wait(Math.max(4.5, len + .8, Math.min(9, 2 + r.text.length * .055))); }
+  else if (k === 'teach') { const r = reading(); say(r.hi, r.text); if (r.who !== 'teach') await Promise.race([snd.day(r.who), wait(3)]); const len = live() ? snd.line(r.voice, [r.who], 1, .1, true) : 0; if (!len) snd.bell(440, .1, 4); await wait(Math.max(4.5, len + .8, Math.min(9, 2 + r.text.length * .055))); }
   else { busy = 0; $('daily').hidden = true; sitting = true; me.eyeTo = .85; calmStart(); menu([['Stop', () => { sitting = false; calmEnd(); me.eyeTo = 1.62; menu([], ''); $('daily').hidden = false; say('आज का दर्शन', 'Four small steps before the Guru Gaddi. Do them in any order.'); }]], 'calm'); return; }
   busy = 0; if (live()) dailyMark(k);
 }
