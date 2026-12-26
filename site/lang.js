@@ -1,6 +1,17 @@
 // The words of the dham in three languages. Each line: English (exactly as written in the code), Hindi, Chhattisgarhi.
 // To correct a translation, change the second or third text on its line. Nothing else needs to change.
 const WORDS = [
+  // greetings and the evening message
+  ['Today’s darshan is complete. Come again tomorrow.', 'आज का दर्शन पूरा हुआ। कल फिर आइए।', 'आज के दरसन पूरा होगे। काली फेर आवव।'],
+  ['Welcome to Satnam Dham. We are glad you came.', 'सतनाम धाम में आपका स्वागत है। आप आए, अच्छा लगा।', 'सतनाम धाम म आपके स्वागत हे। आप आयेव, बने लागिस।'],
+  ['Welcome back. It is good to see you again.', 'फिर से स्वागत है। आपको देखकर अच्छा लगा।', 'फेर ले स्वागत हे। आप ल देख के बने लागिस।'],
+  ['You came again today. That is wonderful!', 'आप आज फिर आए। बहुत बढ़िया!', 'आप आज फेर आयेव। अब्बड़ बढ़िया!'],
+  ['Seven days in a row! A full week with Satnam.', 'लगातार सात दिन! सतनाम के साथ पूरा एक हफ़्ता।', 'सरलग सात दिन! सतनाम संग पूरा एक हफ्ता।'],
+  ['Evening message to save your streak', 'लगातार दर्शन बनाए रखने का शाम का संदेश', 'सरलग दरसन बनाय रखे बर संझा के संदेस'],
+  ['It comes at 8 in the evening, only after 3 days in a row and only if that day’s darshan is still left.', 'यह रात 8 बजे आता है, केवल लगातार 3 दिन के बाद, और तभी जब उस दिन का दर्शन बाकी हो।', 'ये रात 8 बजे आथे, सिरिफ सरलग 3 दिन के बाद, अउ तभे जब ओ दिन के दरसन बाँचे हो।'],
+  ['Done. The message comes at 8 in the evening, only when it is needed.', 'हो गया। संदेश रात 8 बजे आएगा, केवल ज़रूरत होने पर।', 'होगे। संदेस रात 8 बजे आही, सिरिफ जरूरत परे म।'],
+  ['Yes', 'हाँ', 'हव'],
+  ['No', 'नहीं', 'नइ'],
   // daily readings, reminder and count
   ['One of the seven teachings', 'सात सिद्धांतों में से एक', 'सात सिद्धांत म ले एक'],
   ['A saying of the Guru', 'गुरु की वाणी', 'गुरु के बानी'],
@@ -232,6 +243,10 @@ const WORDS = [
 ];
 // sentences with a number or a name inside
 const FORMS = [
+  [/^Today’s darshan is still left\. Do it before midnight to make it (\d+) days in a row\.$/, 'आज का दर्शन अभी बाकी है। आधी रात से पहले कर लें, तो लगातार $1 दिन हो जाएँगे।', 'आज के दरसन अभी बाँचे हे। आधा रात के पहिली कर लेवव, त सरलग $1 दिन हो जाही।'],
+  [/^(\d+) days in a row$/, 'लगातार $1 दिन', 'सरलग $1 दिन'], [/^(\d+) days in a row! Jai Satnam\.$/, 'लगातार $1 दिन! जय सतनाम।', 'सरलग $1 दिन! जय सतनाम।'],
+  [/^Day (\d+) in a row\. It is good to see you every day\.$/, 'लगातार $1 दिन हो गए। आपको रोज़ देखकर अच्छा लगता है।', 'सरलग $1 दिन होगे। आप ल रोज देख के बने लागथे।'], [/^Day (\d+) in a row\. Keep going!$/, 'लगातार $1 दिन हो गए। ऐसे ही आते रहिए!', 'सरलग $1 दिन होगे। अइसने आवत रहव!'],
+  [/^(\d+) days in a row! Shall we tell you in the evening if a day’s darshan is still left\?$/, 'लगातार $1 दिन! किसी दिन का दर्शन बाकी रह जाए, तो क्या शाम को बता दें?', 'सरलग $1 दिन! कोनो दिन के दरसन बाँच जाही, त का संझा के बता देवन?'],
   [/^(\d+) people did darshan today, and you are one of them\.$/, 'आज $1 लोगों ने दर्शन किए, और आप उनमें से एक हैं।', 'आज $1 मनखे दरसन करिन, अउ आप ओमन म ले एक हव।'],
   [/^Send ₹(\d+)$/, '₹$1 भेजें', '₹$1 भेजव'],
   [/^Passport (\S+)$/, 'पासपोर्ट $1', 'पासपोर्ट $1'], [/^(\d+) of (\d+) stories heard$/, '$2 में से $1 कथाएँ सुनीं', '$2 म ले $1 कथा सुनेव'], [/^Your pilgrim’s passport: (\d+) of (\d+) stamps$/, 'यात्री पासपोर्ट: $2 में से $1 मुहरें', 'यात्री पासपोर्ट: $2 म ले $1 मुहर'], [/^(\d+) of (\d+) in your passport$/, 'पासपोर्ट में $2 में से $1', 'पासपोर्ट म $2 म ले $1'], [/^(\d+) of (\d+) stamps\. Visit every place to fill it\.$/, '$2 में से $1 मुहरें। इसे पूरा करने के लिए हर जगह जाएँ।', '$2 म ले $1 मुहर। एला भरे बर सबो जगा जावव।'],
