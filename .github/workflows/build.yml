@@ -14,7 +14,7 @@ env:
 jobs:
   android:
     name: Android app
-    if: github.event_name != 'schedule'
+    if: github.event_name == 'push' && !contains(github.event.head_commit.message, '[web only]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -54,6 +54,15 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node news.mjs
+      # The test copy (branch music-test) is put beside the real site at /test/. If anything is wrong with it, the real site still goes out.
+      - name: Test copy
+        continue-on-error: true
+        run: |
+          git fetch --depth 1 origin music-test
+          git worktree add ../test-copy FETCH_HEAD
+          cd ../test-copy && npm ci && DHAM_TEST_COPY=1 npm run build
+          cp ../"$(basename "$GITHUB_WORKSPACE")"/www/news.json www/ 2>/dev/null || true
+          cp -r www "$GITHUB_WORKSPACE/www/test"
       - uses: actions/upload-pages-artifact@v3
         with: { path: www }
       - uses: actions/deploy-pages@v4
