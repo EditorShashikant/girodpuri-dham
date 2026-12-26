@@ -42,8 +42,8 @@ export const QUIZ = [
 ];
 
 export const HISTORY = [
-  ['1657', 'Bir Bhan gathers a community called Satnami at Narnaul, in today’s Haryana.'],
-  ['1672', 'The Satnamis of Narnaul rise against Mughal rule under Aurangzeb and are crushed. Community accounts say survivors moved east, some to Chhattisgarh. Historians do not agree on a direct link.'],
+  ['1657', 'Bir Bhan gathers a community called Satnami at Narnaul, in today’s Haryana. Some older books give 1543.'],
+  ['1672', 'About 5,000 Satnamis of Narnaul rise against Mughal rule under Aurangzeb and are defeated. Around 2,000 are killed. Community tradition says some survivors came to Chhattisgarh. Historians have not proved this link.'],
   ['1756', 'Ghasidas is born at Girod on 18 December.'],
   ['about 1820', 'After his tapasya he spreads the Satnam Panth across Chhattisgarh.'],
   ['about 1840', 'Guru Balakdas builds the Telasi bada.'],
