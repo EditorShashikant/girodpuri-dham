@@ -2,7 +2,7 @@
 // To correct a translation, change the second or third text on its line. Nothing else needs to change.
 const WORDS = [
   // greetings and the evening message
-  ['Today’s darshan is complete. Come again tomorrow.', 'आज का दर्शन पूरा हुआ। कल फिर आइए।', 'आज के दरसन पूरा होगे। काली फेर आवव।'],
+  ['Today’s darshan is complete. You can keep exploring.', 'आज का दर्शन पूरा हुआ। आप धाम में घूमते रह सकते हैं।', 'आज के दरसन पूरा होगे। आप धाम म घूमत रह सकथव।'],
   ['Welcome to Satnam Dham. We are glad you came.', 'सतनाम धाम में आपका स्वागत है। आप आए, अच्छा लगा।', 'सतनाम धाम म आपके स्वागत हे। आप आयेव, बने लागिस।'],
   ['Welcome back. It is good to see you again.', 'फिर से स्वागत है। आपको देखकर अच्छा लगा।', 'फेर ले स्वागत हे। आप ल देख के बने लागिस।'],
   ['You came again today. That is wonderful!', 'आप आज फिर आए। बहुत बढ़िया!', 'आप आज फेर आयेव। अब्बड़ बढ़िया!'],
