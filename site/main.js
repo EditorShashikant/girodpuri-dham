@@ -6,7 +6,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { buildWorld, groundHeight, surface, blocked, ribR, PANELS, crowd, J, GADDI, CK, AK, TREE, HILL, DECK, FL, LV, FLOORS, R0, R1, TS, TE, HT, stairH, stairsAt, nearestFloor } from './world.js';
 import { buildPeople, ball, turned, paint, cloth } from './people.js';
 import { buildCrowd } from './air.js';
-import { TEACH, QUIZ, HISTORY, DHAMS, SOURCES, KATHA, STAMPS, BLESSINGS, MELAS, BOOKS, SUPPORT } from './stories.js';
+import { TEACH, QUIZ, HISTORY, DHAMS, SOURCES, KATHA, STAMPS, BLESSINGS, MELAS, BOOKS, SUPPORT, WAYS } from './stories.js';
 import { Sound } from './sound.js';
 import { panchang, festivals as vrat } from './panchang.js';
 import { tr, under, lang, setLang, LANGS, missing } from './lang.js';
@@ -167,6 +167,15 @@ const spots = [
   { at: () => !LV.up && (meet = folk.near(me.x, me.z, 3.3)), key: 'meet', hi: 'जय सतनाम', en: 'Another devotee is beside you.', acts: () => [['Say Jai Satnam', () => meet && greet(meet), 1]] },
   { at: () => near(0, 108, 9) && Math.abs(me.x) < 9, key: 'pool', hi: 'गिरौदपुरी धाम', en: 'The great Jaitkham, and its reflection in the pool.', acts: () => [] }
 ];
+// what lies that way in real life, seen from the tower (21.5981 N, 82.5683 E). The pool side faces the sunrise, so +z is east and +x is north.
+const pick = a => a[{ en: 0, hi: 1, cg: 2 }[lang()] ?? 0]; let seenWay = -1, wayLang = '';
+function lookout() {
+  if (wayLang !== lang()) { wayLang = lang(); seenWay = -1; }
+  const el = $('way'), on = LV.up && mode !== 'lift' && mode !== 'intro'; if (el.hidden === on) el.hidden = !on; if (!on) { seenWay = -1; return; }
+  const b = (Math.atan2(-Math.cos(me.yaw), -Math.sin(me.yaw)) * 180 / Math.PI + 360) % 360; $('wayN').style.transform = `rotate(${-b}deg)`;
+  if (seenWay >= 0 && Math.abs((b - seenWay * 45 + 540) % 360 - 180) < 27) return;                         // a little slack, so it does not flicker between two
+  seenWay = Math.round(b / 45) % 8; const [name, towns, land] = WAYS[seenWay]; $('wayD').textContent = pick(name); $('wayT').textContent = towns.map(([n, km]) => `${pick(n)} ${km} ${pick(['km', 'किमी', 'किमी'])}`).join(' · '); $('wayL').textContent = land ? pick(land) : ''; $('wayL').hidden = !land;
+}
 const quad = () => { const a = Math.atan2(-Math.sin(me.yaw), -Math.cos(me.yaw));   // the side you are looking to
   return Math.abs(a) < .79 ? 0 : Math.abs(a) > 2.36 ? 2 : a > 0 ? 1 : 3; };
 async function bow() { if (near(GADDI.x + 3, GADDI.z, 6)) stamp('gaddi', 5.5); const p0 = me.pitch; target = null; mode = 'still'; menu([], ''); me.eyeTo = .8; const k = me.pitch; for (let i = 0; i <= 20; i++) { me.pitch = k + (-.8 - k) * i / 20; await wait(.03); } $('veil').style.opacity = .6; say('साहेब सतनाम', ''); snd.bell(330, .14, 6); await wait(3); me.eyeTo = 1.62; $('veil').style.opacity = 0; for (let i = 0; i <= 20; i++) { me.pitch = -.8 + (p0 + .8) * i / 20; await wait(.03); } if (mode === 'still') { const l = $('say').style; roam(); l.opacity = 0; } }
@@ -179,7 +188,7 @@ const h = (tag, props = {}, ...kids) => { const e = document.createElement(tag);
 const pan = $('panel'), body = $('pbody'), close = () => { hushTale(); pan.hidden = true; body.replaceChildren(); tab(''); canvas.focus({ preventScroll: true }); };
 // a recorded telling that plays while its page is open; closing the page or going to another one stops it
 let taleT = 0; function hushTale() { clearInterval(taleT); if (taleT) { taleT = 0; snd.hushVoice(); } }
-const TOLD = [];   // recordings that are ready
+const TOLD = ['tower'];   // recordings that are ready
 function tale(cue, who) {
   if (!TOLD.includes(cue)) return null;
   const b = h('button', { className: 'main', textContent: 'Listen', on: () => taleT ? stop() : play() }), label = t => b.textContent = tr(t), stop = () => { hushTale(); label('Listen again'); };
@@ -427,6 +436,7 @@ function update(dt, t) {
   const b = calm ? 0 : Math.sin(me.bob * Math.PI * 2) * .022 * Math.min(1, moved / dt / 2) + (joined ? Math.sin((joined.hop || 0) * Math.PI) * .1 : 0); follow(dt, b, moved, t);
   if (W.palo.visible) { paloY += (paloTo - paloY) * Math.min(1, dt * 2.6); W.palo.position.y = paloY; }
   fill.position.set(me.x, me.y + 1.9, me.z); fill.intensity = mode === 'lift' ? .7 : LV.in && Math.hypot(me.x, me.z) < 18 ? 9 : 1.6; fill.distance = LV.in ? 13 : 7; snd.place(LV.in && Math.hypot(me.x, me.z) < 18 && LV.y < 36); me.roam = mode === 'roam' && !tour && !auto; folk.update(dt, t, me); if (mode === 'roam' && !tour && !auto && Math.hypot(me.x, me.z) > R1 + .5) { const p = folk.near(me.x, me.z, .55); if (p) { const D = Math.hypot(me.x - p.x, me.z - p.z) || .01; tryMove((me.x - p.x) / D * dt * 2, (me.z - p.z) / D * dt * 2); } }
+  lookout();
   const pv = LV.up ? Math.max(.1, .3 - LV.y / 300) : Math.max(0, 1 - Math.hypot(me.x - J.x, me.z - J.z) / 60), rite = mode === 'palo' && folk.tempo < 1.25; // the palo is raised to the chant; the drums return when it flies
   const gd = LV.in ? 0 : Math.min(1, Math.max(0, (19 - Math.hypot(me.x - GADDI.x, me.z - GADDI.z)) / 9)), spot = sitting ? 'dhyan' : LV.top && mode !== 'lift' ? 'jaitkham' : '';
   snd.music(pv, rite, spot, gd, folk.beat); folk.clock = snd.beat; if (folk.clock !== null) snd.pace(joined ? [.95, 1, 1.06][joined.tier] ?? 1 : 1); snd.water(LV.up ? 0 : .6 * Math.max(0, 1 - Math.min(Math.hypot(me.x - CK.x, me.z - CK.z), Math.hypot(me.x - AK.x, me.z - AK.z)) / 16)); cam.updateMatrixWorld(); drawBubbles(); for (const f of W.tick) f(t, dt); W.air.tick(calm ? 0 : t, LV.up || LV.in, cam); W.sky.position.copy(cam.position); W.mirror.visible = !LV.up;

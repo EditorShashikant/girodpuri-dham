@@ -152,3 +152,16 @@ export const STAMPS = [
   ['hill', 'छाता पहाड़', 'Chhata Pahad', 'Climb Chhata Pahad and sit in silence.', 'hill', 'M11 29Q32 11 53 29ZM23 29V50M41 29V50M13 52H51'],
   ['tree', 'औरा धौरा', 'Tapobhumi', 'Sit in the shade of the Aura-Dhaura trees.', 'tree', 'M32 53V33M32 41L24 34M32 9a12.500 12.500 0 1 1 -.1 0M22 53H42']
 ];
+
+// Real places around the great Jaitkham, one row for each direction from north round to north-west: the direction, places with straight-line
+// distances in km, and what the land is like. Each name is [English, Hindi, Chhattisgarhi]. Distances from GeoNames and latlong.net positions.
+export const WAYS = [
+  [['North', 'उत्तर', 'उत्तर'], [[['Shivrinarayan', 'शिवरीनारायण', 'शिवरीनारायण'], 15], [['Janjgir', 'जांजगीर', 'जांजगीर'], 46]], ['The Jonk joins the Mahanadi at Shivrinarayan.', 'शिवरीनारायण में जोंक नदी महानदी से मिलती है।', 'शिवरीनारायण म जोंक नदी महानदी ले मिलथे।']],
+  [['North-east', 'उत्तर-पूर्व', 'उत्तर-पूरब'], [[['Sakti', 'सक्ती', 'सक्ती'], 63], [['Kharsia', 'खरसिया', 'खरसिया'], 70]]],
+  [['East', 'पूर्व', 'पूरब'], [[['Bilaigarh', 'बिलाईगढ़', 'बिलाईगढ़'], 17], [['Sarangarh', 'सारंगढ़', 'सारंगढ़'], 53]], ['The sun rises on this side.', 'सूरज इसी ओर से निकलता है।', 'सुरुज एही कोती ले निकलथे।']],
+  [['South-east', 'दक्षिण-पूर्व', 'दक्खिन-पूरब'], [[['Basna', 'बसना', 'बसना'], 44], [['Saraipali', 'सरायपाली', 'सरायपाली'], 55]]],
+  [['South', 'दक्षिण', 'दक्खिन'], [[['Pithora', 'पिथौरा', 'पिथौरा'], 39]]],
+  [['South-west', 'दक्षिण-पश्चिम', 'दक्खिन-बुड़ती'], [[['Barnawapara forest', 'बारनवापारा जंगल', 'बारनवापारा जंगल'], 23], [['Raipur', 'रायपुर', 'रायपुर'], 105]], ['Low forest hills, up to about 400 metres high.', 'जंगल की नीची पहाड़ियाँ, लगभग 400 मीटर तक ऊँची।', 'जंगल के छोटे पहाड़ी, करीब 400 मीटर तक ऊँच।']],
+  [['West', 'पश्चिम', 'बुड़ती'], [[['Baloda Bazar', 'बलौदा बाज़ार', 'बलौदा बजार'], 43], [['Bhatapara', 'भाटापारा', 'भाटापारा'], 66]], ['The sun sets on this side.', 'सूरज इसी ओर डूबता है।', 'सुरुज एही कोती बुड़थे।']],
+  [['North-west', 'उत्तर-पश्चिम', 'उत्तर-बुड़ती'], [[['Bilaspur', 'बिलासपुर', 'बिलासपुर'], 68], [['Ratanpur', 'रतनपुर', 'रतनपुर'], 87]]]
+];
