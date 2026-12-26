@@ -187,7 +187,7 @@ function roam(first) { mode = 'roam'; $('hud').className = ''; dots(0); bar(true
 
 /* ---------- panels ---------- */
 const h = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const k in props) { const v = k === 'textContent' || k === 'placeholder' || k === 'aria-label' ? tr(props[k]) : props[k]; k === 'on' ? e.onclick = v : k in e ? e[k] = v : e.setAttribute(k, v); } e.append(...kids.filter(k => k != null).map(tr)); return e; }, P = (t, c = '') => h('p', { textContent: t, className: c }), H = t => h('h3', { textContent: t });
-const pan = $('panel'), body = $('pbody'), close = () => { hushTale(); pan.hidden = true; body.replaceChildren(); tab(''); canvas.focus({ preventScroll: true }); };
+const pan = $('panel'), body = $('pbody'), close = () => { hushTale(); if (hearing) { hearing = 0; snd.hushVoice(); } pan.hidden = true; body.replaceChildren(); tab(''); canvas.focus({ preventScroll: true }); };
 // a recorded telling that plays while its page is open; closing the page or going to another one stops it
 let taleT = 0; function hushTale() { clearInterval(taleT); if (taleT) { taleT = 0; snd.hushVoice(); } }
 const TOLD = ['tower'];   // recordings that are ready
@@ -297,11 +297,14 @@ function remindBox(n) {
   else { const d = plus(today(), 1).replaceAll('-', ''), q = new URLSearchParams({ action: 'TEMPLATE', text: tr('Today’s darshan') + ' · Satnam Dham', details: SITE || '', dates: `${d}T070000/${d}T071000`, ctz: 'Asia/Kolkata', recur: 'RRULE:FREQ=DAILY' }); box.append(P('Shall we remind you every day?', 'ask'), h('a', { className: 'btn', href: 'https://calendar.google.com/calendar/render?' + q, target: '_blank', rel: 'noopener', textContent: 'Add 7 in the morning to Google Calendar', on: () => store.put('noRemind', 2) }), later); }
   return box;
 }
+// say one reading aloud from the list
+let hearing = 0;
+async function hear(r) { snd.start(); snd.loadVoices(); hearing = 1; snd.hushVoice(); const my = hear.n = (hear.n | 0) + 1; for (let i = 0; i < 40 && r.who === 'teach' && !snd.V?.teach; i++) await wait(.1); if (r.who !== 'teach') await snd.day(r.who); if (hearing && my === hear.n) snd.line(r.voice, [r.who], 1, .05, true); }
 // the last seven days; the test copy lists every reading so that elders can check them
 function readings() {
-  const row = (r, when) => h('li', {}, h('b', { textContent: when }), h('span', {}, h('span', { className: 'rhi', textContent: r.hi }), h('span', { textContent: r.text }), h('a', { href: r.from[1], target: '_blank', rel: 'noopener', innerText: r.from[0] }))), all = typeof __TEST__ !== 'undefined' && __TEST__;
+  const row = (r, when) => h('li', {}, h('b', { textContent: when }), h('span', {}, h('span', { className: 'rhi', textContent: r.hi }), h('span', { textContent: r.text }), h('button', { textContent: 'Listen', on: () => hear(r) }), h('a', { href: r.from[1], target: '_blank', rel: 'noopener', innerText: r.from[0] }))), all = typeof __TEST__ !== 'undefined' && __TEST__;
   open('Daily readings', P('A new teaching, saying or story every day. The sayings come from collections kept by the community, and wordings differ a little from book to book.', 'soft'), h('ul', { className: 'dl reads' }, ...[0, 1, 2, 3, 4, 5, 6].map(i => { const d = plus(today(), -i); return row(reading(d), tr(nice(d))); })),
-    ...(all ? [H('All readings, for checking'), h('ol', { className: 'dl reads' }, ...READ.map((r, i) => row({ hi: r[1], text: { en: r[2], hi: r[3], cg: r[4] }[lang()], from: FROM[r[5]] }, `${i + 1}`)))] : []), back());
+    ...(all ? [H('All readings, for checking'), h('ol', { className: 'dl reads' }, ...READ.map((r, i) => row({ hi: r[1], text: { en: r[2], hi: r[3], cg: r[4] }[lang()], from: FROM[r[5]], voice: 't' + (i + 1), who: r[0] === 'sid' ? 'teach' : 't' + (i + 1) }, `${i + 1}`)))] : []), back());
 }
 /* ---------- my yatra, the calendar, sharing ---------- */
 function yatra() {

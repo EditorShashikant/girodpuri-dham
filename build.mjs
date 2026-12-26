@@ -26,5 +26,5 @@ await writeFile('www/index.html', html);
 
 const files = (await readdir('www', { recursive: true, withFileTypes: true })).filter(f => f.isFile()).map(f => (f.parentPath + '/' + f.name).replaceAll('\\', '/').replace(/^.*?www\//, '')).sort(), sum = createHash('sha256');
 for (const f of files) sum.update(f).update(await readFile('www/' + f)); const version = sum.digest('hex').slice(0, 12);
-await writeFile('www/sw.js', (await readFile('app/sw.js', 'utf8')).replace('__VERSION__', version).replace('__FILES__', JSON.stringify(['./', ...files])));
+await writeFile('www/sw.js', (await readFile('app/sw.js', 'utf8')).replace('__VERSION__', version).replace('__FILES__', JSON.stringify(['./', ...files.filter(f => !f.startsWith('voices/day/'))])));
 console.log(`www ready: ${files.length} files, version ${version}, shares ${site || '(no address yet)'}`);
