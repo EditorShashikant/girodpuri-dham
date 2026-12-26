@@ -195,9 +195,9 @@ export function buildPeople(scene, W, low) {
   w.self = (kind, dt, t, s) => { for (const k in w.selves) if (k !== kind && w.selves[k].shown) hide(w.selves[k]); const p = w.selves[kind]; if (!p) return; if (!p.shown) { p.yaw = s.yaw; p.root.visible = true; p.shown = 1; }
     p.x = s.x; p.z = s.z; p.y = s.y; p.lift = s.lift; p.speed += (s.speed - p.speed) * Math.min(1, dt * 9); p.run = s.speed > 5; p.base = s.sit ? 'medit' : 'stand'; p.wantYaw = s.yaw; p.dance = s.dance; p.beat = w.beat; if (s.dance) p.yaw = s.yaw; p.update(dt, t, s); };
   const count = w.all.length + 2; for (const k in w.limbs.m) { w.limbs.m[k].count = count * 2; w.limbs.m[k].instanceColor.needsUpdate = true; } w.blob.count = count;
-  w.ring = 0; w.beat = 0; w.tempo = 1; w.slot = 0;
+  w.ring = 0; w.beat = 0; w.clock = null; w.tempo = 1; w.slot = 0;   // clock: beats of the song that is playing, or null
   w.eyeY = 0; w.update = (dt, t, me) => { w.eyeY = me.y;
-    w.beat += dt * 1.9 * w.tempo; w.ring += dt * .22 * w.tempo; const n = w.dancers.length + w.slot; w.dancers.forEach((p, i) => { p.a = w.ring + (i + w.slot) / n * PI * 2; p.x = J.x + Math.sin(p.a) * 4.7; p.z = J.z + Math.cos(p.a) * 4.7; p.wantYaw = undefined; p.yaw = p.a + PI / 2 + .5; p.dance = 1.05 * w.tempo; p.beat = w.beat; p.lift = Math.abs(Math.sin(w.beat * PI)) * .06 * w.tempo; });
+    if (w.clock == null) w.beat += dt * 1.9 * w.tempo; else w.beat = w.clock; w.ring += dt * .22 * w.tempo; const n = w.dancers.length + w.slot; w.dancers.forEach((p, i) => { p.a = w.ring + (i + w.slot) / n * PI * 2; p.x = J.x + Math.sin(p.a) * 4.7; p.z = J.z + Math.cos(p.a) * 4.7; p.wantYaw = undefined; p.yaw = p.a + PI / 2 + .5; p.dance = 1.05 * w.tempo; p.beat = w.beat; p.lift = Math.abs(Math.sin(w.beat * PI)) * .06 * w.tempo; });
     for (const p of w.all) p.notice(dt, me); w.held = w.all.filter(p => p.heed);
     for (const p of w.all) { if (p.sing && !(p.tempT > 0)) p.hold('clap', 3 + Math.random() * 3); const far = Math.hypot(p.x - me.x, p.z - me.z) > 95 || Math.abs(p.y - me.y) > 15; if (far && p.seen && (w.tk = (w.tk || 0) + 1) % 5) continue; p.seen = 1; p.update(dt, t, me); }
     for (const k in w.limbs.m) w.limbs.m[k].instanceMatrix.needsUpdate = true; w.blob.instanceMatrix.needsUpdate = true;

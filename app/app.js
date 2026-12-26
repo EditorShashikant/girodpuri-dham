@@ -33,4 +33,4 @@ window.claude = { use: async () => ({ save }) };
 // some phones bring their own bars back after a dialog or a switch between apps: hide them again
 const full = () => SystemBars.hide().catch(() => {}); if (native) { full(); App.addListener('resume', full); addEventListener('focus', full); }
 if (native) App.addListener('backButton', () => { if (!window.DHAM_BACK?.()) App.minimizeApp(); });
-else if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+else if (!__TEST__ && 'serviceWorker' in navigator && window.isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

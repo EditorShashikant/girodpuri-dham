@@ -1,8 +1,11 @@
 // Most sounds are synthesised here: mandar and jhanjh, bells, tanpura, footsteps, evening air. The Satnam chant (music/bgm.mp3) is a recording that loops.
 // To use your own recordings, put bgm.mp3 and panthi.mp3 in a music folder and list them here: ['bgm', 'panthi'].
-const RECORDINGS = ['bgm'];
-// The chant repeats on the beat between these two seconds; the file runs a little past both ends. Use null for a recording that should loop whole.
-const LOOP = { bgm: [.25, 26.943923] }, CHANT = .36;
+// Songs made for the dham by Shashikant. Each has its place, is fetched when you come near and let go a while after you leave.
+// loop: the file repeats on the beat between these two seconds and runs a little past both ends. No loop means it plays once.
+const RECORDINGS = ['bgm'], LOOP = { bgm: [.25, 26.943923] }, CHANT = .36;
+const SONGS = { panthi: { v: .6, loop: [0.4, 115.33292] }, palo: { v: .55 }, gaddi: { v: .32, loop: [0.4, 61.299] }, jaitkham: { v: .36, loop: [0.4, 72.41146] }, dhyan: { v: .3, loop: [0.4, 103.65663] } };
+// The singers' tempo drifts a little, so this is where every 8th beat of the Panthi song falls, in seconds from the start of its loop (248 beats).
+const BEATS = [0.0, 3.709, 7.415, 11.118, 14.828, 18.55, 22.251, 25.961, 29.664, 33.381, 37.093, 40.831, 44.549, 48.268, 51.985, 55.709, 59.426, 63.141, 66.849, 70.559, 74.274, 77.982, 81.708, 85.404, 89.103, 92.796, 96.487, 100.183, 103.873, 107.559, 111.244, 114.933];
 export class Sound {
   constructor() { this.on = true; }
   start() {
@@ -71,15 +74,43 @@ export class Sound {
   thump() { if (!this.c) return; this.drum(80, .5); this.hiss(900, .8, .16, .09); this.bell(784, .12, 2.500, .12); }
   clap() { this.hiss(1500, .9, .3, .07); this.hiss(2400, .8, .16, .05, .012); }
   async loadMusic() { if (this.M || !this.c) return; this.M = {}; for (const n of RECORDINGS) try { const q = await fetch(`music/${n}.mp3`); if (!q.ok) continue; const s = this.c.createBufferSource(), g = this.c.createGain(); s.buffer = await this.c.decodeAudioData(await q.arrayBuffer()); s.loop = true; const L = LOOP[n]; if (L) { s.loopStart = L[0]; s.loopEnd = L[1]; } g.gain.value = 0; s.connect(g).connect(this.out); s.start(0, L ? L[0] : 0); this.M[n] = g; if (n === 'bgm') this.dr.gain.setTargetAtTime(0, this.c.currentTime, 1); } catch { /* the simple instruments keep playing */ } }
-  // The chant: silent while you meditate, full in the dham, silent beside the Panthi drums (near = 0 to 1), low while someone speaks
-  chant(near, rite, still) {
-    const g = this.M?.bgm; if (!g) return; const t = this.c.currentTime, k = still ? 0 : rite ? 1 : 1 - Math.min(1, Math.max(0, (near - .3) / .35)), v = CHANT * k * (this.duckTill > t ? .35 : 1);
-    if (Math.abs(v - (this.cv ?? -1)) > .004) { this.cv = v; g.gain.setTargetAtTime(v, t, v < (this.cl ?? 0) ? .25 : 1.2); this.cl = v; }
+  /* ---------- the songs ---------- */
+  async song(n) {                                                               // fetch one song, once
+    this.S ??= {}; let x = this.S[n]; if (!this.c) return; if (x) { x.used = this.c.currentTime; return; } x = this.S[n] = { used: this.c.currentTime, w: 0 };
+    try { const q = await fetch(`music/${n}.mp3`); if (!q.ok) throw 0; x.buf = await this.c.decodeAudioData(await q.arrayBuffer()); x.g = this.c.createGain(); x.g.gain.value = 0; x.g.connect(this.out); if (SONGS[n].loop) this.play(n); } catch { x.bad = true; }
   }
-  // Panthi: mandar strokes, jhanjh and a reed line, tied to the dancers' steps
+  play(n) {
+    const x = this.S[n], c = this.c, L = SONGS[n].loop, s = x.s = c.createBufferSource(); s.buffer = x.buf; if (L) { s.loop = true; [s.loopStart, s.loopEnd] = L; } s.connect(x.g); s.start(0, L ? L[0] : 0); x.at = c.currentTime; x.pos = 0; x.rate = 1; x.on = true;
+    if (!L) s.onended = () => { x.on = false; };
+  }
+  drop(n) { const x = this.S[n]; if (!x) return; try { x.s?.stop(); } catch { /* not started */ } x.g?.disconnect(); delete this.S[n]; }
+  // the palo song plays once, when the palo flies
+  paloSong(wait = 0) { const go = () => { const x = this.S?.palo; if (!x?.buf) return; if (x.on) { x.s.onended = null; try { x.s.stop(); } catch { /* already over */ } } this.play('palo'); x.quit = false; }; clearTimeout(this.pt); this.pt = setTimeout(go, wait * 1000); }
+  paloStop() { clearTimeout(this.pt); const x = this.S?.palo; if (x?.on) x.quit = true; }
+  // how many beats of the Panthi song have gone by, for the dancers' feet; null when it is not playing
+  get beat() {
+    const x = this.S?.panthi, c = this.c; if (!x?.on || c.state !== 'running') return null; const L = SONGS.panthi.loop, len = L[1] - L[0], lag = c.outputLatency || c.baseLatency || 0;
+    const p = Math.max(0, x.pos + (c.currentTime - lag - x.at) * x.rate), k = p % len; let i = 0; while (i < BEATS.length - 2 && BEATS[i + 1] <= k) i++; return Math.floor(p / len) * 248 + 8 * (i + (k - BEATS[i]) / (BEATS[i + 1] - BEATS[i]));
+  }
+  // the drummers push on: r is the speed of the song
+  pace(r) { const x = this.S?.panthi; if (!x?.on || x.rate === r) return; const t = this.c.currentTime; x.pos += (t - x.at) * x.rate; x.at = t; x.rate = r; x.s.playbackRate.setValueAtTime(r, t); }
+  // called every frame. near: how close the Panthi circle is (0 to 1); rite: the palo is going up; place: 'gaddi', 'jaitkham', 'dhyan' or ''
+  music(near, rite, place, gaddi, beat) {
+    const c = this.c; if (!c) return; const t = c.currentTime, S = this.S ??= {}, low = this.duckTill > t;
+    if (near > .12) this.song('panthi'); if (rite) this.song('palo'); if (place) this.song(place); else if (gaddi > 0) this.song('gaddi');
+    const has = n => S[n]?.on && !S[n].quit, sung = has('palo'), w = { palo: sung ? 1 : 0, dhyan: 0, jaitkham: 0, gaddi: 0, panthi: 0 };
+    if (place === 'dhyan') w.dhyan = 1; else if (place === 'jaitkham') w.jaitkham = 1; else if (!sung) { w.gaddi = gaddi; w.panthi = near * near * (rite ? .1 : 1) * (1 - gaddi); }
+    if (place) w.palo = 0;
+    for (const n in S) { const x = S[n], v = SONGS[n].v * w[n] * (low ? (n === 'panthi' ? .4 : .35) : 1); if (w[n] > .001) x.used = t; else if (t - x.used > 45 && (x.buf || x.bad)) { this.drop(n); continue; } if (x.g && Math.abs(v - x.w) > .003) { x.g.gain.setTargetAtTime(v, t, v < x.w ? .5 : n === 'panthi' || n === 'palo' ? .3 : 1.1); x.w = v; } }
+    if (place && S.palo?.on) S.palo.quit = true;
+    if (!has('panthi')) this.panthi(w.panthi ? Math.sqrt(w.panthi) : 0, beat);   // the simple drums, until the song is here
+    const other = (has('gaddi') ? w.gaddi : 0) + (place === 'jaitkham' && has('jaitkham') ? 1 : 0) + (sung ? 1 : 0), g = this.M?.bgm; if (!g) return;
+    const k = place === 'dhyan' ? 0 : (rite ? 1 : 1 - Math.min(1, Math.max(0, (near - .3) / .35))) * Math.max(0, 1 - other), v = CHANT * k * (low ? .35 : 1);
+    if (Math.abs(v - (this.cv ?? -1)) > .004) { g.gain.setTargetAtTime(v, t, v < (this.cv ?? 0) ? .5 : 1.2); this.cv = v; }
+  }
+  // Panthi without the recording: mandar strokes, jhanjh and a reed line, tied to the dancers' steps
   panthi(v, beat) {
-    if (this.c && this.duckTill > this.c.currentTime) v *= .45;                 // softer while someone is speaking
-    if (!this.c) return; if (this.M?.panthi) { this.M.panthi.gain.setTargetAtTime(v * v, this.c.currentTime, .3); return; }
+    if (!this.c) return; if (this.duckTill > this.c.currentTime) v *= .45;       // softer while someone is speaking
     const k = Math.floor(beat * 4); if (k === this.pk) return; this.pk = k; if (v < .04 || document.hidden) return; const i = k % 16, q = v * v;
     if ([0, 6, 8, 11, 14].includes(i)) this.drum(i === 0 || i === 8 ? 72 : 96, .46 * q); if ([3, 4, 7, 12, 13, 15].includes(i)) this.drum(188, .17 * q); if (i % 4 === 0) { this.hiss(7200, 6, .1 * q, .24); this.hiss(1500, .9, .1 * q, .07); } else if (i % 2 === 0) this.hiss(7800, 7, .045 * q, .07);
     if (i % 4 === 0) { const n = [0, 2, 4, 2, 0, -3, 0, 0, 4, 5, 7, 5, 4, 2, 0, 0][(k >> 2) % 16]; this.reed(233 * Math.pow(2, n / 12), .05 * q, .46); }
