@@ -1,6 +1,25 @@
 // The words of the dham in three languages. Each line: English (exactly as written in the code), Hindi, Chhattisgarhi.
 // To correct a translation, change the second or third text on its line. Nothing else needs to change.
 const WORDS = [
+  // daily readings, reminder and count
+  ['One of the seven teachings', 'सात सिद्धांतों में से एक', 'सात सिद्धांत म ले एक'],
+  ['A saying of the Guru', 'गुरु की वाणी', 'गुरु के बानी'],
+  ['A message of the Guru', 'गुरु का संदेश', 'गुरु के संदेश'],
+  ['Life of the Guru', 'गुरु का जीवन', 'गुरु के जिनगी'],
+  ['From our history', 'हमारे इतिहास से', 'हमर इतिहास ले'],
+  ['A place of pilgrimage', 'तीर्थ स्थान', 'तीरथ स्थान'],
+  ['People and Panthi', 'लोग और पंथी', 'मनखे अउ पंथी'],
+  ['Daily readings', 'रोज़ का पाठ', 'रोज के पाठ'],
+  ['The last seven days', 'पिछले सात दिन', 'पाछू सात दिन'],
+  ['All readings, for checking', 'जाँच के लिए सभी पाठ', 'जाँचे बर सब्बो पाठ'],
+  ['A new teaching, saying or story every day. The sayings come from collections kept by the community, and wordings differ a little from book to book.', 'हर दिन एक नया सिद्धांत, वाणी या कथा। ये वाणियाँ समाज के संग्रहों से ली गई हैं, और अलग-अलग पुस्तकों में शब्द थोड़े बदल जाते हैं।', 'रोज एक नवा सिद्धांत, बानी या कथा। ये बानी मन समाज के संग्रह ले हें, अउ अलग-अलग किताब म सब्द थोकिन बदल जाथे।'],
+  ['You are the first to do darshan today.', 'आज सबसे पहले दर्शन आपने किए।', 'आज सबले पहिली दरसन आप करेव।'],
+  ['Today’s picture for WhatsApp Status', 'आज की तस्वीर, WhatsApp स्टेटस के लिए', 'आज के फोटो, WhatsApp स्टेटस बर'],
+  ['Shall we remind you every day?', 'क्या हम आपको रोज़ याद दिलाएँ?', 'का हमन रोज सुरता करावन?'],
+  ['Add 7 in the morning to Google Calendar', 'सुबह 7 बजे Google Calendar में जोड़ें', 'बिहनिया 7 बजे Google Calendar म जोड़व'],
+  ['Done. You will be reminded every day at 7 in the morning.', 'हो गया। रोज़ सुबह 7 बजे याद दिलाया जाएगा।', 'होगे। रोज बिहनिया 7 बजे सुरता कराय जाही।'],
+  ['Done. You will be reminded every day at 7 in the evening.', 'हो गया। रोज़ शाम 7 बजे याद दिलाया जाएगा।', 'होगे। रोज संझा 7 बजे सुरता कराय जाही।'],
+  ['The app counts how many visits and darshans happen each day. It keeps no names, phone numbers or places.', 'ऐप हर दिन के आगमन और दर्शन की गिनती रखता है। कोई नाम, फ़ोन नंबर या स्थान नहीं रखा जाता।', 'एप ह रोज के अवई अउ दरसन के गिनती राखथे। कोनो नाँव, फोन नंबर या जघा नइ राखय।'],
   // home, alerts and library
   ['News', 'समाचार', 'समाचार'],
   ['Of the Satnami community', 'सतनामी समाज के', 'सतनामी समाज के'],
@@ -213,6 +232,7 @@ const WORDS = [
 ];
 // sentences with a number or a name inside
 const FORMS = [
+  [/^(\d+) people did darshan today, and you are one of them\.$/, 'आज $1 लोगों ने दर्शन किए, और आप उनमें से एक हैं।', 'आज $1 मनखे दरसन करिन, अउ आप ओमन म ले एक हव।'],
   [/^Send ₹(\d+)$/, '₹$1 भेजें', '₹$1 भेजव'],
   [/^Passport (\S+)$/, 'पासपोर्ट $1', 'पासपोर्ट $1'], [/^(\d+) of (\d+) stories heard$/, '$2 में से $1 कथाएँ सुनीं', '$2 म ले $1 कथा सुनेव'], [/^Your pilgrim’s passport: (\d+) of (\d+) stamps$/, 'यात्री पासपोर्ट: $2 में से $1 मुहरें', 'यात्री पासपोर्ट: $2 म ले $1 मुहर'], [/^(\d+) of (\d+) in your passport$/, 'पासपोर्ट में $2 में से $1', 'पासपोर्ट म $2 म ले $1'], [/^(\d+) of (\d+) stamps\. Visit every place to fill it\.$/, '$2 में से $1 मुहरें। इसे पूरा करने के लिए हर जगह जाएँ।', '$2 म ले $1 मुहर। एला भरे बर सबो जगा जावव।'],
   [/^(\d+) of (\d+) flowers in this garland$/, 'इस माला में $2 में से $1 फूल', 'ये माला म $2 म ले $1 फूल'], [/^Your garland of (\d+) flowers is complete!$/, '$1 फूलों की आपकी माला पूरी हुई!', '$1 फूल के आपके माला पूरा होगे!'], [/^(\d+) flowers in your garland$/, 'आपकी माला में $1 फूल', 'आपके माला म $1 फूल'], [/^In (\d+) days$/, '$1 दिन बाद', '$1 दिन बाद'], [/^(\d+) to (\d+ \w+ \d+)$/, m => m[1] + ' से ' + tr(m[2]), m => m[1] + ' ले ' + tr(m[2])],
