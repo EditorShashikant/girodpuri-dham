@@ -1,8 +1,8 @@
-// Most sounds are synthesised here: mandar and jhanjh, bells, tanpura, footsteps, evening air. The Satnam chant (music/bgm.mp3) is a recording that loops.
+// Most sounds are synthesised here: mandar and jhanjh, bells, tanpura, footsteps, evening air. The quiet background music (music/bgm.mp3) is a recording that loops.
 // To use your own recordings, put bgm.mp3 and panthi.mp3 in a music folder and list them here: ['bgm', 'panthi'].
 // Songs made for the dham by Shashikant. Each has its place, is fetched when you come near and let go a while after you leave.
 // loop: the file repeats on the beat between these two seconds and runs a little past both ends. No loop means it plays once.
-const RECORDINGS = ['bgm'], LOOP = { bgm: [.25, 26.943923] }, CHANT = .36;
+const RECORDINGS = ['bgm'], LOOP = { bgm: [0.4, 49.23279] }, CHANT = .26;
 const SONGS = { panthi: { v: .6, loop: [0.4, 115.33292] }, palo: { v: .55 }, gaddi: { v: .32, loop: [0.4, 61.299] }, jaitkham: { v: .36, loop: [0.4, 72.41146] }, dhyan: { v: .3, loop: [0.4, 103.65663] } };
 // The singers' tempo drifts a little, so this is where every 8th beat of the Panthi song falls, in seconds from the start of its loop (248 beats).
 const BEATS = [0.0, 3.709, 7.415, 11.118, 14.828, 18.55, 22.251, 25.961, 29.664, 33.381, 37.093, 40.831, 44.549, 48.268, 51.985, 55.709, 59.426, 63.141, 66.849, 70.559, 74.274, 77.982, 81.708, 85.404, 89.103, 92.796, 96.487, 100.183, 103.873, 107.559, 111.244, 114.933];
